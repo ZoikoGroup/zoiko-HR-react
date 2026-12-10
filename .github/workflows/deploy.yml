@@ -19,7 +19,10 @@ jobs:
           host: ${{ secrets.GCP_SSH_HOST }}
           username: ${{ secrets.GCP_SSH_USER }}
           key: ${{ secrets.GCP_SSH_KEY }}
-          command_timeout: 20m
+          # npm install + build + type-check + pm2 restart has taken as long as
+          # ~9min for the build step alone and keeps growing with the app; keep
+          # well above that so the deploy isn't killed mid-build.
+          command_timeout: 45m
           script: |
             set -e
             cd /var/www/zoiko-hr/app
