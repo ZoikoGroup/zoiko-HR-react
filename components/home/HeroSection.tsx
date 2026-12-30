@@ -207,7 +207,7 @@ export function HeroSection() {
         <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[77%]">
           <Image
             src="/images/home/hero-hr-team-collaboration.webp"
-            alt="Three HR colleagues smiling as they review work together on a laptop"
+            alt="Three colleagues smiling at a laptop beside a Zoiko HR overview dashboard showing 1,248 employees, 36 on leave and 12 approvals"
             fill
             priority
             sizes="(min-width: 1024px) 77vw, 100vw"
