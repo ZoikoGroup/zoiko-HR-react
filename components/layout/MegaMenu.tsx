@@ -50,7 +50,7 @@ export function MegaMenu({
   const colsClass = COLS_CLASS[totalSlots] ?? "lg:grid-cols-3";
 
   return (
-    <div className="max-h-[calc(100vh-6.5rem)] overflow-y-auto rounded-3xl border border-slate-100 bg-white p-6 shadow-2xl shadow-slate-900/20">
+    <div className="max-h-[calc(100vh-9rem)] overflow-y-auto rounded-3xl border border-slate-100 bg-white p-6 shadow-2xl shadow-slate-900/20">
       <div className="max-w-2xl">
         <h3 className="text-lg font-bold tracking-tight text-ink">
           {config.heading}
