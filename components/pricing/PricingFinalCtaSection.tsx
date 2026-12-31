@@ -1,46 +1,42 @@
-import { Container, Reveal, Button } from "@/components/ui";
+import { PlaceholderImage, Reveal } from "@/components/ui";
+import { ArrowLink, PRICING_LINKS, PricingContainer, PricingCta, headingClass } from "./shared";
 
 export function PricingFinalCtaSection() {
   return (
-    <section className="relative overflow-hidden bg-ink py-24 text-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center"
-      >
-        <div className="h-72 w-[36rem] rounded-full bg-primary/20 blur-3xl" />
-      </div>
-
-      <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Build a stronger foundation for global people operations.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-white/70">
-            See how Zoiko HR can centralize workforce information, structure
-            HR processes, improve employee and manager access, and connect
-            your people operations.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Button href="/book-a-demo">Book a Demo</Button>
-            <Button
-              href="#request-pricing"
-              variant="outline"
-              className="!border-white/30 !text-white hover:!border-primary hover:!text-primary"
-            >
-              Request Pricing
-            </Button>
-          </div>
-          <a
-            href="/product-tour"
-            className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-white"
-          >
-            Take the Product Tour
-            <span className="transition-transform duration-200 group-hover:translate-x-1">
-              →
-            </span>
-          </a>
-        </Reveal>
-      </Container>
+    <section className="bg-[#0C2036] py-16 text-white lg:py-24">
+      <PricingContainer>
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,39%)] lg:gap-[88px]">
+          <Reveal>
+            <h2 className={`${headingClass} max-w-[620px]`}>
+              Choose the HR plan that fits how your organization operates today —
+              and how it needs to scale next.
+            </h2>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <PricingCta href={PRICING_LINKS.trial} variant="yellow">
+                Start 14-Day Growth Trial
+              </PricingCta>
+              <PricingCta href={PRICING_LINKS.compare} variant="outlineLight">
+                Compare Plans
+              </PricingCta>
+              <ArrowLink href={PRICING_LINKS.sales} className="text-[#7EA2FF]">
+                Talk to HR Sales
+              </ArrowLink>
+            </div>
+            <p className="mt-6 text-sm leading-[21px] text-[#8A9BB3]">
+              No automatic paid conversion. No hidden plan assumptions. Backend
+              entitlements remain authoritative.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <PlaceholderImage
+              src="/images/pricing/final-cta-team-applauding.webp"
+              alt="Colleagues applauding in a meeting"
+              loading="lazy"
+              className="mx-auto aspect-[2/1] w-full max-w-[544px] rounded-3xl"
+            />
+          </Reveal>
+        </div>
+      </PricingContainer>
     </section>
   );
 }

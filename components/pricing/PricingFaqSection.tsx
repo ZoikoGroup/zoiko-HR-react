@@ -1,112 +1,92 @@
-import { Container, Reveal, PlaceholderImage } from "@/components/ui";
+"use client";
 
-const FAQS = [
+import { useState } from "react";
+import { PlaceholderImage, Reveal } from "@/components/ui";
+import { PricingContainer, headingClass } from "./shared";
+
+/**
+ * TODO: the design only shows the first answer. Questions without an approved
+ * answer are listed but cannot be opened; add `answer` to enable them.
+ */
+const FAQS: { question: string; answer?: string }[] = [
   {
-    question: "Does Zoiko HR publish fixed prices?",
+    question: "How much does Zoiko HR cost?",
     answer:
-      "No. Current package names, prices, and entitlements are governed commercial content, provided only after a qualified evaluation is completed.",
+      "Essentials is $6 per active employee/month with a $30 monthly minimum. Growth is $12 with a $120 minimum. Scale is $18 with a $360 minimum. Enterprise is custom. Where annual billing is offered, 12 months are prepaid for the price of 10. Taxes and separately contracted services may apply.",
   },
-  {
-    question: "What affects a Zoiko HR commercial evaluation?",
-    answer:
-      "Organization and population, integrations and technical scope, implementation and migration, and contract, billing, and tax factors may all apply.",
-  },
-  {
-    question: "What is included in a package?",
-    answer:
-      "Package contents are defined through approved commercial content using entitlement states such as Included, Limited, Optional, Sales-assisted, or Not applicable.",
-  },
-  {
-    question: "Are implementation and migration included?",
-    answer:
-      "Implementation and migration scope, data sources, configuration, and launch requirements are confirmed during a scoped commercial evaluation.",
-  },
-  {
-    question: "Are integrations included?",
-    answer:
-      "Integration scope depends on the connectors required, custom or partner-built work, and any separate third-party charges — confirmed during evaluation.",
-  },
-  {
-    question: "Can I calculate an instant price?",
-    answer:
-      "No. Zoiko HR does not publish an instant price calculator; current pricing requires a scoped commercial evaluation.",
-  },
-  {
-    question: "Are taxes included?",
-    answer:
-      "Tax qualification and currency are addressed as part of the contract, billing, and tax factors during evaluation.",
-  },
-  {
-    question: "Can global organizations receive one price?",
-    answer:
-      "Multi-entity and multi-jurisdiction organizations can request a consolidated evaluation that accounts for entities, locations, and applicable jurisdictions.",
-  },
-  {
-    question: "Can existing customers use this page for expansion?",
-    answer:
-      "Yes. Existing customers can request pricing for additional product areas, populations, or entities through the same evaluation process.",
-  },
-  {
-    question: "How do I get current pricing?",
-    answer:
-      "Submit the Request Pricing form with business-level information; a member of the commercial team will follow up with current, validated pricing.",
-  },
+  { question: "Which Zoiko HR plan is recommended?" },
+  { question: "When should I choose Scale?" },
+  { question: "Why is Enterprise custom priced?" },
+  { question: "Does Zoiko HR offer a free trial?" },
+  { question: "Can I upgrade later?" },
+  { question: "Can I downgrade?" },
+  { question: "Which plan includes performance management?" },
+  { question: "Which plan includes SSO?" },
+  { question: "Which plan includes API access?" },
+  { question: "Are Zoiko Payroll and ZoikoTime included?" },
+  { question: "Do former employees continue to be billed?" },
 ];
 
 export function PricingFaqSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
   return (
-    <section className="py-24">
-      <Container>
-        <div className="max-w-2xl">
-          <Reveal>
-            <span className="text-sm font-semibold uppercase tracking-wide text-primary">
-              FAQ
-            </span>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Pricing and commercial evaluation questions.
+    <section id="pricing-faq" className="scroll-mt-20 bg-[#F5F7FA] py-16 lg:py-24">
+      <PricingContainer>
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,39%)] lg:gap-[88px]">
+          <div>
+            <h2 className={`${headingClass} text-[#102A43]`}>
+              Frequently asked questions
             </h2>
-          </Reveal>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="space-y-3 lg:flex-1">
-            {FAQS.map((faq, i) => (
-              <Reveal key={faq.question} delay={Math.min(i * 0.03, 0.3)}>
-                <details className="group rounded-xl border border-slate-200 bg-white px-5 py-4 transition-colors duration-200 open:border-primary/30">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
-                    <span className="font-semibold text-ink">{faq.question}</span>
-                    <svg
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      className="h-4 w-4 flex-none text-ink/40 transition-transform duration-200 group-open:rotate-180"
-                    >
-                      <path
-                        d="M5 7.5L10 12.5L15 7.5"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/60">
-                    {faq.answer}
-                  </p>
-                </details>
-              </Reveal>
-            ))}
+            <div className="mt-6">
+              {FAQS.map(({ question, answer }, i) => {
+                const open = openIndex === i;
+                return (
+                  <div key={question} className="border-b border-[#E1E7EF]">
+                    <h3>
+                      <button
+                        type="button"
+                        disabled={!answer}
+                        aria-expanded={open}
+                        aria-controls={answer ? `pricing-faq-${i}` : undefined}
+                        onClick={() => setOpenIndex(open ? null : i)}
+                        className="font-body flex w-full items-center justify-between gap-6 py-[18px] text-left text-[17px] font-semibold leading-6 text-[#102A43] enabled:cursor-pointer enabled:hover:text-[#315EFB]"
+                      >
+                        {question}
+                        <svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden
+                          className={`h-4 w-4 flex-none transition-transform duration-200 ${open ? "rotate-45" : ""}`}
+                        >
+                          <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                        </svg>
+                      </button>
+                    </h3>
+                    {answer && (
+                      <p
+                        id={`pricing-faq-${i}`}
+                        hidden={!open}
+                        className="max-w-[690px] pb-5 text-base leading-[25px] text-[#42526B]"
+                      >
+                        {answer}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-
-          <Reveal delay={0.2} y={30} className="mx-auto w-full max-w-[390px] flex-none lg:mx-0">
+          <Reveal>
             <PlaceholderImage
-              src="/images/pricing/faq.png"
-              alt="Colleagues reviewing charts together at a workstation"
-              label="Questions, answered directly"
-              className=" w-full max-w-[390px] rounded-2xl shadow-xl shadow-slate-900/10"
+              src="/images/pricing/faq-team-planning.webp"
+              alt="A team working through a plan around a table"
+              loading="lazy"
+              className="mx-auto aspect-[4/5] w-full max-w-[544px] rounded-3xl"
             />
           </Reveal>
         </div>
-      </Container>
+      </PricingContainer>
     </section>
   );
 }
